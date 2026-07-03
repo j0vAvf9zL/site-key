@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Сайт-Ключ к Интернету – Прототип</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f5f7fa;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        header {
+            background: #2a9df4;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        header h1 {
+            margin: 0;
+            font-weight: normal;
+        }
+        .search-container {
+            margin-top: 15px;
+        }
+        .search-container input[type=text] {
+            width: 70%;
+            padding: 10px;
+            font-size: 16px;
+            border: none;
+            border-radius: 4px 0 0 4px;
+            outline: none;
+        }
+        .search-container button {
+            padding: 10px 20px;
+            border: none;
+            background: #1d7ad8;
+            color: white;
+            font-size: 16px;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+        }
+        .search-container button:hover {
+            background: #1669c1;
+        }
+        main {
+            flex: 1;
+            padding: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        section {
+            margin-bottom: 40px;
+        }
+        h2 {
+            border-bottom: 2px solid #2a9df4;
+            padding-bottom: 5px;
+            margin-bottom: 20px;
+        }
+        .popular-sites, .favorites-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(120px,1fr));
+            gap: 20px;
+        }
+        .site-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            text-align: center;
+            padding: 15px;
+            cursor: pointer;
+            transition: box-shadow 0.3s ease;
+            user-select: none;
+        }
+        .site-card:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .site-card img {
+            width: 48px;
+            height: 48px;
+            margin-bottom: 10px;
+        }
+        .site-card a {
+            color: #2a9df4;
+            text-decoration: none;
+            font-weight: bold;
+            display: block;
+        }
+        .add-favorite {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        .add-favorite input[type=text] {
+            flex: 1 1 200px;
+            padding: 10px;
+            font-size: 14px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .add-favorite button {
+            padding: 10px 20px;
+            border: none;
+            background: #2a9df4;
+            color: white;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .add-favorite button:hover {
+            background: #2373d6;
+        }
+        footer {
+            background: #2a2a2a;
+            color: white;
+            text-align: center;
+            padding: 15px 10px;
+            font-size: 14px;
+        }
+        @media(max-width: 600px) {
+            .search-container input[type=text] {
+                width: 60%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Сайт-Ключ к Интернету</h1>
+        <div class="search-container">
+            <form id="searchForm" action="https://www.google.com/search" method="GET" target="_blank">
+                <input type="text" name="q" placeholder="Введите запрос для поиска Google..." required />
+                <button type="submit">Поиск</button>
+            </form>
+        </div>
+    </header>
+
+    <main>
+        <section>
+            <h2>Популярные сайты</h2>
+            <div class="popular-sites">
+                <a href="https://www.google.com" class="site-card" target="_blank" rel="noopener">
+                    <img src="https://www.google.com/favicon.ico" alt="Google" />
+                    Google
+                </a>
+                <a href="https://www.youtube.com" class="site-card" target="_blank" rel="noopener">
+                    <img src="https://www.youtube.com/favicon.ico" alt="YouTube" />
+                    YouTube
+                </a>
+                <a href="https://ru.wikipedia.org" class="site-card" target="_blank" rel="noopener">
+                    <img src="https://ru.wikipedia.org/static/favicon/wikipedia.ico" alt="Википедия" />
+                    Википедия
+                </a>
+                <a href="https://vk.com" class="site-card" target="_blank" rel="noopener">
+                    <img src="https://vk.com/favicon.ico" alt="VK" />
+                    ВКонтакте
+                </a>
+                <a href="https://mail.ru" class="site-card" target="_blank" rel="noopener">
+                    <img src="https://mail.ru/favicon.ico" alt="Mail.ru" />
+                    Mail.ru
+                </a>
+            </div>
+        </section>
+
+        <section>
+            <h2>Ваше Избранное</h2>
+            <div class="favorites-list" id="favoritesList">
+                <!-- Здесь будут добавлены пользовательские ссылки -->
+            </div>
+
+            <div class="add-favorite">
+                <input type="text" id="favTitle" placeholder="Название сайта" />
+                <input type="text" id="favURL" placeholder="URL сайта (с http/https)" />
+                <button id="addFavoriteBtn">Добавить</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        © 2024 Сайт-Ключ к Интернету | Разработано MindUp Team
+    </footer>
+
+    <script>
+        const favoritesList = document.getElementById('favoritesList');
+        const favTitleInput = document.getElementById('favTitle');
+        const favURLInput = document.getElementById('favURL');
+        const addFavoriteBtn = document.getElementById('addFavoriteBtn');
+
+        // Загрузка избранного из localStorage
+        function loadFavorites() {
+            const favorites = JSON.parse(localStorage.getItem('favorites')) || [];
+            favoritesList.innerHTML = '';
+            favorites.forEach(item => {
+                addFavoriteToDOM(item.title, item.url);
+            });
+        }
+
+        // Добавление ссылки в DOM
+        function addFavoriteToDOM(title, url) {
+            const link = document.createElement('a');
+            link.href = url;
+            link.target = '_blank';
+            link.rel = 'noopener';
+            link.className = 'site-card';
+            // Получим фавиконку
+            const faviconURL = new URL(url).origin + '/favicon.ico';
+            link.innerHTML = `<img src="${faviconURL}" alt="${title}" onerror="this.src='https://via.placeholder.com/48?text=?'">${title}`;
+            favoritesList.appendChild(link);
+        }
+
+        // Добавление избранного и сохранение в localStorage
+        addFavoriteBtn.addEventListener('click', () => {
+            const title = favTitleInput.value.trim();
+            const url = favURLInput.value.trim();
+            if (!title || !url) {
+                alert('Пожалуйста, введите название и URL сайта.');
+                return;
+            }
+            try {
+                const testURL = new URL(url);
+            } catch (e) {
+                alert('Пожалуйста, введите корректный URL, начиная с http:// или https://');
+                return;
+            }
+            addFavoriteToDOM(title, url);
+            saveFavorite(title, url);
+            favTitleInput.value = '';
+            favURLInput.value = '';
+        });
+
+        function saveFavorite(title, url) {
+            const favorites = JSON.parse(localStorage.getItem('favorites')) || [];
+            favorites.push({ title, url });
+            localStorage.setItem('favorites', JSON.stringify(favorites));
+        }
+
+        // Инициализация
+        loadFavorites();
+    </script>
+</body>
+</html>
